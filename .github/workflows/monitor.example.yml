@@ -1,0 +1,27 @@
+name: Uptime monitoring cycle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: uptime-state-${{ github.ref_name }}
+      - uses: CodeVeloHQ/uptime-monitor@v1
+        env:
+          UPTIME_WEBHOOK_URL: ${{ secrets.UPTIME_WEBHOOK_URL }}
+          UPTIME_WEBHOOK_TOKEN: ${{ secrets.UPTIME_WEBHOOK_TOKEN }}
+        with:
+          config: uptime.yaml
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uptime-report
+          path: reports/

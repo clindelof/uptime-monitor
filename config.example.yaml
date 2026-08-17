@@ -1,0 +1,46 @@
+version: 1
+slo_target: 99.9
+
+settings:
+  interval_seconds: 60
+  timeout_ms: 5000
+  failure_threshold: 3
+  recovery_threshold: 2
+  retention_days: 90
+  data_directory: data
+  report_directory: reports
+
+checks:
+  - name: Website
+    type: http
+    url: https://example.com/
+    expected_statuses: [200]
+    maximum_latency_ms: 2000
+    body_contains: Example Domain
+    tags: [public, production]
+
+  - name: DNS
+    type: dns
+    host: example.com
+    maximum_latency_ms: 1000
+
+  - name: HTTPS port
+    type: tcp
+    host: example.com
+    port: 443
+    maximum_latency_ms: 1500
+
+  - name: TLS certificate
+    type: tls
+    host: example.com
+    port: 443
+    minimum_certificate_days: 14
+    maximum_latency_ms: 1500
+
+maintenance_windows: []
+
+# Environment variables are expanded at runtime. Do not commit webhook secrets.
+alerts:
+  webhook_url: ${UPTIME_WEBHOOK_URL}
+  headers:
+    Authorization: Bearer ${UPTIME_WEBHOOK_TOKEN}

@@ -1,0 +1,17 @@
+name: Uptime monitor
+description: Run one stateful uptime monitoring cycle
+inputs:
+  config:
+    description: Path to the uptime configuration
+    required: false
+    default: uptime.yaml
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm install --global "${{ github.action_path }}"
+    - shell: bash
+      run: uptime-monitor --config "${{ inputs.config }}"
+branding:
+  icon: activity
+  color: green

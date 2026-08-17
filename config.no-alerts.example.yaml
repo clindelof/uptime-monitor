@@ -1,0 +1,13 @@
+version: 1
+slo_target: 99.9
+settings:
+  interval_seconds: 60
+  failure_threshold: 3
+  recovery_threshold: 2
+checks:
+  - name: Website
+    type: http
+    url: https://example.com/
+    expected_statuses: [200]
+    maximum_latency_ms: 2000
+alerts: {}
