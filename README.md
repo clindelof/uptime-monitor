@@ -87,7 +87,7 @@ Persist `/app/data`; losing that volume resets incident counters and rolling his
 
 ## Scheduling
 
-For reliable one-minute checks, run the daemon on a container platform or VM. GitHub Actions scheduling is suitable for a low-cost demonstration but is not guaranteed to execute at exact intervals. The example workflow caches state between runs and uploads the current report.
+For reliable one-minute checks, run the daemon on a container platform or VM. GitHub Actions scheduling is suitable for a low-cost demonstration but is not guaranteed to execute at exact intervals. The [example workflow](examples/github-actions/monitor.yml) caches state between runs and uploads the current report. Copy it into `.github/workflows/` only after adding an `uptime.yaml` configuration to your repository.
 
 For multi-region monitoring, run independent instances with region-specific data stores, then send their events to a shared incident correlator. This repository deliberately keeps regional consensus and a public status-page UI outside its initial scope.
 

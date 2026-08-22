@@ -1,10 +1,13 @@
 name: Uptime monitoring cycle
+
 on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
+
 permissions:
   contents: read
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -14,7 +17,7 @@ jobs:
         with:
           path: data
           key: uptime-state-${{ github.ref_name }}
-      - uses: CodeVeloHQ/uptime-monitor@v1
+      - uses: clindelof/uptime-monitor@main
         env:
           UPTIME_WEBHOOK_URL: ${{ secrets.UPTIME_WEBHOOK_URL }}
           UPTIME_WEBHOOK_TOKEN: ${{ secrets.UPTIME_WEBHOOK_TOKEN }}
